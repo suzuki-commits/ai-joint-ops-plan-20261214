@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>AI業務 共同運用プラン（仮称）商品設計書｜社内用</title>
+    <style>
+      :root {
+        --blue: #0068b6;
+        --red: #fb4113;
+        --ink: #221714;
+        --paper: #ffffff;
+        --wash: #f1f6fb;
+        --warm: #fff3ee;
+        --line: #c9d6e2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family:
+          "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+        font-size: 17px;
+        line-height: 1.85;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      header.top {
+        background: var(--ink);
+        color: #fff;
+        padding: 56px 0 48px;
+        border-bottom: 8px solid var(--red);
+      }
+      .tag {
+        display: inline-block;
+        background: var(--red);
+        color: #fff;
+        font-weight: 700;
+        padding: 2px 14px;
+        font-size: 17px;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: 40px;
+        line-height: 1.35;
+        margin: 0 0 16px;
+        font-weight: 800;
+      }
+      header.top p {
+        font-size: 20px;
+        margin: 0;
+        max-width: 820px;
+      }
+      header.top .meta {
+        margin-top: 22px;
+        font-size: 17px;
+        color: #fff;
+        opacity: 1;
+      }
+      section {
+        padding: 56px 0 8px;
+      }
+      h2 {
+        font-size: 30px;
+        line-height: 1.4;
+        margin: 0 0 8px;
+        color: var(--blue);
+        font-weight: 800;
+      }
+      h2 .no {
+        display: inline-block;
+        color: var(--red);
+        font-size: 22px;
+        margin-right: 12px;
+        letter-spacing: 0.04em;
+      }
+      .lead {
+        font-size: 19px;
+        margin: 0 0 24px;
+        font-weight: 500;
+      }
+      h3 {
+        font-size: 24px;
+        margin: 32px 0 10px;
+        font-weight: 700;
+      }
+      p {
+        margin: 0 0 16px;
+      }
+      ul,
+      ol {
+        margin: 0 0 16px;
+        padding-left: 1.4em;
+      }
+      li {
+        margin-bottom: 6px;
+      }
+      strong {
+        font-weight: 700;
+      }
+      .em {
+        color: var(--red);
+        font-weight: 700;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin: 28px 0 8px;
+      }
+      .card {
+        border: 2px solid var(--ink);
+        padding: 18px 18px 16px;
+        background: #fff;
+      }
+      .card .k {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--blue);
+      }
+      .card .v {
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.3;
+        margin: 6px 0 4px;
+      }
+      .card .v small {
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .card .n {
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0 20px;
+        font-size: 17px;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 12px 14px;
+        text-align: left;
+        vertical-align: top;
+        line-height: 1.7;
+      }
+      thead th {
+        background: var(--ink);
+        color: #fff;
+        font-weight: 700;
+        border-color: var(--ink);
+      }
+      tbody th {
+        background: var(--wash);
+        font-weight: 700;
+        width: 22%;
+      }
+      td.pick {
+        background: var(--warm);
+      }
+
+      .box {
+        background: var(--wash);
+        border-left: 8px solid var(--blue);
+        padding: 20px 24px;
+        margin: 20px 0;
+      }
+      .box.warn {
+        background: var(--warm);
+        border-left-color: var(--red);
+      }
+      .box h3 {
+        margin-top: 0;
+      }
+      .box p:last-child,
+      .box ul:last-child {
+        margin-bottom: 0;
+      }
+
+      .cols3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin: 16px 0 20px;
+      }
+      .col {
+        border-top: 8px solid var(--blue);
+        background: var(--wash);
+        padding: 18px 20px;
+      }
+      .col h3 {
+        margin: 0 0 8px;
+        font-size: 22px;
+      }
+      .col ul {
+        margin-bottom: 0;
+      }
+
+      .years {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        margin: 20px 0;
+        border: 2px solid var(--ink);
+      }
+      .year {
+        padding: 20px 22px;
+        border-right: 2px solid var(--ink);
+      }
+      .year:last-child {
+        border-right: 0;
+      }
+      .year .y {
+        font-weight: 800;
+        color: var(--red);
+        font-size: 20px;
+      }
+      .year .t {
+        font-weight: 800;
+        font-size: 24px;
+        line-height: 1.4;
+        margin: 2px 0 10px;
+      }
+      .year .num {
+        font-weight: 800;
+        font-size: 22px;
+        color: var(--blue);
+        margin-top: 10px;
+      }
+
+      .steps {
+        counter-reset: s;
+        list-style: none;
+        padding: 0;
+        margin: 16px 0 20px;
+      }
+      .steps li {
+        position: relative;
+        padding: 14px 16px 14px 148px;
+        border-bottom: 1px solid var(--line);
+        margin: 0;
+      }
+      .steps li .when {
+        position: absolute;
+        left: 0;
+        top: 14px;
+        width: 132px;
+        font-weight: 800;
+        color: var(--blue);
+      }
+
+      .decide {
+        border: 2px solid var(--ink);
+        margin: 16px 0;
+      }
+      .decide .q {
+        background: var(--ink);
+        color: #fff;
+        padding: 12px 18px;
+        font-weight: 700;
+        font-size: 19px;
+      }
+      .decide .ab {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .decide .ab div {
+        padding: 16px 18px;
+      }
+      .decide .ab div + div {
+        border-left: 1px solid var(--line);
+      }
+      .decide .ab .rec {
+        background: var(--warm);
+      }
+      .badge {
+        display: inline-block;
+        background: var(--red);
+        color: #fff;
+        font-weight: 700;
+        padding: 0 10px;
+        margin-left: 8px;
+        font-size: 17px;
+      }
+
+      footer {
+        margin-top: 56px;
+        background: var(--ink);
+        color: #fff;
+        padding: 28px 0;
+        font-size: 17px;
+      }
+      a {
+        color: var(--blue);
+      }
+      footer a {
+        color: #fff;
+      }
+
+      @media (max-width: 760px) {
+        h1 {
+          font-size: 30px;
+        }
+        h2 {
+          font-size: 26px;
+        }
+        header.top p {
+          font-size: 18px;
+        }
+        .cards {
+          grid-template-columns: 1fr 1fr;
+        }
+        .cols3,
+        .years {
+          grid-template-columns: 1fr;
+        }
+        .year {
+          border-right: 0;
+          border-bottom: 2px solid var(--ink);
+        }
+        .year:last-child {
+          border-bottom: 0;
+        }
+        .decide .ab {
+          grid-template-columns: 1fr;
+        }
+        .decide .ab div + div {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        .steps li {
+          padding-left: 0;
+        }
+        .steps li .when {
+          position: static;
+          display: block;
+          width: auto;
+        }
+        table,
+        thead,
+        tbody,
+        tr,
+        th,
+        td {
+          display: block;
+          width: 100%;
+        }
+        thead {
+          display: none;
+        }
+        tr {
+          border: 1px solid var(--line);
+          margin-bottom: 14px;
+        }
+        th,
+        td {
+          border: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        tbody th {
+          width: 100%;
+        }
+        td[data-l]::before {
+          content: attr(data-l);
+          display: block;
+          font-weight: 700;
+          color: var(--blue);
+        }
+      }
+      @media (max-width: 420px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <span class="tag">社内用・案</span>
+        <h1>AI業務 共同運用プラン（仮称）<br />商品設計書</h1>
+        <p>
+          顧問や支援パックで作ったAIの仕組みを、満了後も先方と一緒に動かし続ける月額の商品です。教える側から、動かし続ける側へ回ります。
+        </p>
+        <div class="meta">
+          2026年12月14日　価格・条件はすべて未確定の案です（税別）。社内の検討用です。
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section>
+        <h2><span class="no">01</span>ひと目で</h2>
+        <p class="lead">
+          先方の運用担当者と組んで、業務で動くAIの仕組みを点検し、直し、四半期ごとに1本ずつ増やします。
+        </p>
+        <div class="cards">
+          <div class="card">
+            <div class="k">月額</div>
+            <div class="v">35<small>万円</small></div>
+            <div class="n">仕組み6本まで。当社の稼働は月10時間まで</div>
+          </div>
+          <div class="card">
+            <div class="k">契約</div>
+            <div class="v">36<small>か月</small></div>
+            <div class="n">36か月契約なら立ち上げ費150万円が不要</div>
+          </div>
+          <div class="card">
+            <div class="k">1社あたり3年の売上</div>
+            <div class="v">1,260<small>万円〜</small></div>
+            <div class="n">上位プランに移ると1,740万円</div>
+          </div>
+          <div class="card">
+            <div class="k">2027年末の目標</div>
+            <div class="v">10<small>社</small></div>
+            <div class="n">年換算の売上 4,200万円</div>
+          </div>
+        </div>
+        <table>
+          <tbody>
+            <tr>
+              <th>売る相手</th>
+              <td>
+                顧問・コックピット・支援パック・社内FDE育成の満了が近い先と、修了した先。最初の1年は新規のお客さまには売りません。
+              </td>
+            </tr>
+            <tr>
+              <th>先方の条件</th>
+              <td>
+                社長以外の運用担当者を1名立てていただくこと。従業員20〜300名が目安です。
+              </td>
+            </tr>
+            <tr>
+              <th>当社の体制</th>
+              <td>
+                4社までは橋本さんが運用を担当。5社目が決まった時点で運用担当を1名加えます。鈴木さんは販売と四半期の経営者面談です。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2><span class="no">02</span>なぜ、これなら続くのか</h2>
+        <p class="lead">
+          今の商品は「できるようになること」を売っているので、できても、できなくても終点が来ます。この商品には終点がありません。
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>比べる点</th>
+              <th>今の顧問・支援パック</th>
+              <th>共同運用プラン</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>売っているもの</th>
+              <td data-l="今の顧問・支援パック">
+                使い方が身につくこと、仕組みができること
+              </td>
+              <td class="pick" data-l="共同運用プラン">
+                仕組みが止まらず、増え続けること
+              </td>
+            </tr>
+            <tr>
+              <th>終点</th>
+              <td data-l="今の顧問・支援パック">
+                身についた時点、作り終えた時点
+              </td>
+              <td class="pick" data-l="共同運用プラン">
+                業務が続くかぎり、ない
+              </td>
+            </tr>
+            <tr>
+              <th>満足した先</th>
+              <td data-l="今の顧問・支援パック">
+                「もう自分でできる」と卒業する
+              </td>
+              <td class="pick" data-l="共同運用プラン">
+                モデルの更新と新しい1本があるので、頼む理由が毎四半期できる
+              </td>
+            </tr>
+            <tr>
+              <th>不満だった先</th>
+              <td data-l="今の顧問・支援パック">
+                教わったが、忙しくて自分では動かせなかった
+              </td>
+              <td class="pick" data-l="共同運用プラン">
+                動かす作業を当社が一緒に持つので、原因がなくなる
+              </td>
+            </tr>
+            <tr>
+              <th>やめにくさ</th>
+              <td data-l="今の顧問・支援パック">
+                知識は頭に残るので、やめても困らない
+              </td>
+              <td class="pick" data-l="共同運用プラン">
+                やめると点検と更新対応が止まり、仕組みが古くなる
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="box">
+          <h3>外の動きとの合い方</h3>
+          <ul>
+            <li>
+              AIモデルの廃止予告は数か月前と短く、作った仕組みは放置すると動かなくなります。保守の仕事が毎年発生します。
+            </li>
+            <li>
+              中小企業が生成AIを進めない理由の1位は「専門人材がいない」で55.1%です（東京商工リサーチ
+              2025年）。自社で運用担当を抱えられない会社が多数です。
+            </li>
+            <li>
+              国内のAIエージェント基盤市場は、2024年度の1.6億円から2029年度に135億円へ伸びる予測です（ITR）。作る会社が増えるほど、動かし続ける仕事が残ります。
+            </li>
+            <li>
+              対象の母数は、生成AIを進めている中規模企業で約12〜15万社と推計しました（中規模約51万社
+              × 推進率23〜30%）。
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="no">03</span>提供する内容</h2>
+        <p class="lead">
+          毎月・四半期・年1回の3つの周期で回します。四半期ごとの「新しい1本」と「実測の報告」が、続ける理由になります。
+        </p>
+        <div class="cols3">
+          <div class="col">
+            <h3>毎月</h3>
+            <ul>
+              <li>仕組みごとの点検（動作・エラー・AI利用料・権限）</li>
+              <li>隔週60分の運用定例（先方の運用担当者と作業する時間）</li>
+              <li>止まったときの相談と直し方の提示（月6件まで）</li>
+              <li>モデルやツールの更新が出たときの影響確認と修正案</li>
+              <li>チャットでの随時の相談</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3>四半期ごと</h3>
+            <ul>
+              <li>新しい仕組みを1本追加</li>
+              <li>効果の実測報告（導入前と同じ指標で、時間と件数）</li>
+              <li>
+                経営者との30分の面談（次の四半期に何を増やし、何を止めるか）
+              </li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3>年1回</h3>
+            <ul>
+              <li>全部の仕組みの棚卸し（続ける・直す・止める）</li>
+              <li>社内のAI利用ルールの見直し</li>
+              <li>翌年の計画と費用の案</li>
+            </ul>
+          </div>
+        </div>
+        <h3>先方の手元に残るもの</h3>
+        <ul>
+          <li>
+            運用台帳（どの仕組みが、どの業務で、誰の担当で動いているかの一覧）
+          </li>
+          <li>仕組みごとの手順書と、止まったときの対処メモ</li>
+          <li>導入前後の実測データと、四半期ごとの報告書</li>
+        </ul>
+        <h3>3年間の進み方</h3>
+        <div class="years">
+          <div class="year">
+            <div class="y">1年目</div>
+            <div class="t">止まらない状態を作る</div>
+            最初の3か月で3本を動かし、四半期に1本ずつ増やします。運用担当者が点検の手順を覚えます。
+            <div class="num">3本 → 6本</div>
+          </div>
+          <div class="year">
+            <div class="y">2年目</div>
+            <div class="t">部門へ広げる</div>
+            ほかの部署の業務に広げます。7本目からは上位プランに移ります。
+            <div class="num">6本 → 10本</div>
+          </div>
+          <div class="year">
+            <div class="y">3年目</div>
+            <div class="t">経営の数字とつなぐ</div>
+            古い仕組みを入れ替え、実測の数字を経営会議の資料に組み込みます。
+            <div class="num">10本 → 12本</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="no">04</span>価格と契約（案・税別）</h2>
+        <p class="lead">
+          月35万円は、今のメニューの「点検整備」と「支援パック
+          スタンダード」の間に置いた額です。
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>プラン</th>
+              <th>月額</th>
+              <th>仕組みの数</th>
+              <th>当社の稼働</th>
+              <th>新しい1本</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>スタンダード</th>
+              <td data-l="月額"><strong>35万円</strong></td>
+              <td data-l="仕組みの数">6本まで</td>
+              <td data-l="当社の稼働">月10時間まで</td>
+              <td data-l="新しい1本">四半期に1本</td>
+            </tr>
+            <tr>
+              <th>プラス</th>
+              <td data-l="月額"><strong>55万円</strong></td>
+              <td data-l="仕組みの数">12本まで</td>
+              <td data-l="当社の稼働">月18時間まで</td>
+              <td data-l="新しい1本">四半期に1本</td>
+            </tr>
+          </tbody>
+        </table>
+        <table>
+          <thead>
+            <tr>
+              <th>契約の形</th>
+              <th>立ち上げ費（最初の3か月）</th>
+              <th>月額</th>
+              <th>途中でやめるとき</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>36か月契約</th>
+              <td class="pick" data-l="立ち上げ費"><strong>0円</strong></td>
+              <td class="pick" data-l="月額" style="white-space: nowrap">
+                35万円〜
+              </td>
+              <td class="pick" data-l="途中でやめるとき">
+                24か月より前にやめる場合は、立ち上げ費150万円を精算
+              </td>
+            </tr>
+            <tr>
+              <th>12か月契約</th>
+              <td data-l="立ち上げ費">150万円</td>
+              <td data-l="月額" style="white-space: nowrap">35万円〜</td>
+              <td data-l="途中でやめるとき">1年ごとに更新</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>
+            年払いの一括は11か月分（スタンダードで385万円）。顧問の一括220万円と同じ考え方です。
+          </li>
+          <li>AIツールの利用料は先方のご契約で、実費です。</li>
+          <li>
+            1社あたりの3年の売上は、スタンダードのままで1,260万円（35万円 ×
+            36か月）。2年目からプラスに移ると1,740万円（35万円 × 12か月＋55万円
+            × 24か月）です。
+          </li>
+        </ul>
+        <h3>今のメニューとの並び</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>メニュー</th>
+              <th>料金</th>
+              <th>当社がすること</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>AI点検整備プラン</th>
+              <td data-l="料金">年額120万円</td>
+              <td data-l="当社がすること">点検と助言まで。直すのは先方</td>
+            </tr>
+            <tr>
+              <th>共同運用 スタンダード</th>
+              <td class="pick" data-l="料金">月額35万円</td>
+              <td class="pick" data-l="当社がすること">
+                点検し、一緒に直し、四半期に1本増やす
+              </td>
+            </tr>
+            <tr>
+              <th>共同運用 プラス</th>
+              <td class="pick" data-l="料金">月額55万円</td>
+              <td class="pick" data-l="当社がすること">同じ内容を12本まで</td>
+            </tr>
+            <tr>
+              <th>支援パック スタンダード</th>
+              <td data-l="料金">月額50万円（6か月）</td>
+              <td data-l="当社がすること">
+                作るところまで。満了後の行き先が共同運用
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="box">
+          <h3>先方から見た元の取り方</h3>
+          <p>
+            年420万円を時間単価5,000円（当社資料の試算で使っている仮定）で割ると、年840時間、月70時間です。6本で割ると、<strong>1本あたり月12時間ほど作業が減れば費用と同じ額</strong>になります。効果を保証する数字ではありません。
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="no">05</span>責任の線引き</h2>
+        <p class="lead">
+          受託開発の責任を負わない形にします。12月8日の橋本さんの指摘（納品と書かない・権限基盤を言い切らない・定例は隔週60分）に合わせています。
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>先方</th>
+              <th>当社</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>動かす場所</th>
+              <td data-l="先方">先方のアカウントと契約の上で動かす</td>
+              <td data-l="当社">当社の環境では預からない</td>
+            </tr>
+            <tr>
+              <th>本番への反映</th>
+              <td data-l="先方">運用担当者が承認して実行する</td>
+              <td data-l="当社">修正案を作り、定例の場で一緒に反映する</td>
+            </tr>
+            <tr>
+              <th>社外への送信・支払いに関わる操作</th>
+              <td data-l="先方">必ず先方の人が確かめて行う</td>
+              <td data-l="当社">行わない</td>
+            </tr>
+            <tr>
+              <th>点検</th>
+              <td data-l="先方">結果を受け取り、対応を決める</td>
+              <td data-l="当社">毎月行い、結果と直し方を出す</td>
+            </tr>
+            <tr>
+              <th>権限の決め方</th>
+              <td data-l="先方">IT部門と相談して決める</td>
+              <td data-l="当社">審査用の資料で案を出す</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="box warn">
+          <h3>保証しないこと</h3>
+          <ul>
+            <li>事故ゼロ、削減時間・売上などの成果</li>
+            <li>外部サービスの停止や仕様変更による中断が起きないこと</li>
+            <li>
+              稼働の上限（月10時間・月18時間）を超える作業。超える分は別途ご相談とします
+            </li>
+          </ul>
+        </div>
+        <p>
+          先方に運用担当者がいないと、顧問と同じ「忙しくて動かせない」に戻ります。<span
+            class="em"
+            >運用担当者1名の指名を契約の条件</span
+          >にします。担当者が退職・異動したときは、次の担当者への引き継ぎを当社が手伝います。
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="no">06</span>体制と収支の見立て</h2>
+        <p class="lead">
+          1社あたり月10時間に収まるかどうかが、この商品の成否を決めます。下の時間はすべて仮定で、試す期間に実測します。
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>作業</th>
+              <th>月あたりの時間（仮定）</th>
+              <th>補足</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>運用定例</th>
+              <td data-l="時間">2.0時間</td>
+              <td data-l="補足">隔週60分 × 2回</td>
+            </tr>
+            <tr>
+              <th>月次の点検</th>
+              <td data-l="時間">1.5時間</td>
+              <td data-l="補足">下準備は当社の自動実行に任せる</td>
+            </tr>
+            <tr>
+              <th>直しと更新への対応</th>
+              <td data-l="時間">3.0時間</td>
+              <td data-l="補足">修正案の作成まで</td>
+            </tr>
+            <tr>
+              <th>新しい1本</th>
+              <td data-l="時間">2.0時間</td>
+              <td data-l="補足">四半期6時間を月にならした値</td>
+            </tr>
+            <tr>
+              <th>報告と面談</th>
+              <td data-l="時間">0.5時間</td>
+              <td data-l="補足">四半期1.5時間を月にならした値</td>
+            </tr>
+            <tr>
+              <th>チャット相談</th>
+              <td data-l="時間">1.0時間</td>
+              <td data-l="補足"></td>
+            </tr>
+            <tr>
+              <th>合計</th>
+              <td data-l="時間"><strong>10.0時間</strong></td>
+              <td data-l="補足">立ち上げの3か月は別に約30時間</td>
+            </tr>
+          </tbody>
+        </table>
+        <table>
+          <thead>
+            <tr>
+              <th>社数</th>
+              <th>月の売上</th>
+              <th>当社の稼働</th>
+              <th>体制</th>
+              <th>運用担当の費用を引いた額</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>4社</th>
+              <td data-l="月の売上">140万円</td>
+              <td data-l="当社の稼働">月40時間</td>
+              <td data-l="体制">橋本さん</td>
+              <td data-l="費用を引いた額">140万円</td>
+            </tr>
+            <tr>
+              <th>10社</th>
+              <td data-l="月の売上">350万円</td>
+              <td data-l="当社の稼働">月100時間</td>
+              <td data-l="体制">運用担当1名＋橋本さんの確認</td>
+              <td data-l="費用を引いた額">260万円</td>
+            </tr>
+            <tr>
+              <th>20社</th>
+              <td data-l="月の売上">700万円</td>
+              <td data-l="当社の稼働">月200時間</td>
+              <td data-l="体制">運用担当2名＋橋本さんの確認</td>
+              <td data-l="費用を引いた額">520万円</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>
+            運用担当の費用は1名あたり月90万円と置きました。社内FDE育成の資料にある業務委託の相場（月87.3万円）を参考にした仮定です。
+          </li>
+          <li>橋本さんと鈴木さんの時間の費用は入れていません。</li>
+          <li>
+            橋本さんが月40時間を出せるかは未確認です。出せない場合は、試す社数を2社に減らします。
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="no">07</span>売り方</h2>
+        <p class="lead">
+          満了の90日前に「運用の棚卸し」を行い、「卒業」ではなく「運用に入る」と案内します。
+        </p>
+        <h3>声をかける順番</h3>
+        <ol>
+          <li>
+            顧問・コックピット・支援パックの満了まで3か月以内で、仕組みが1本以上動いている先
+          </li>
+          <li>社内FDE育成を修了した先（修了者がそのまま運用担当者になれる）</li>
+          <li>ご支援したが、仕組みが止まっている先</li>
+        </ol>
+        <h3>案内の流れ</h3>
+        <ol class="steps">
+          <li>
+            <span class="when">満了90日前</span
+            >30分の「運用の棚卸し」を行う。動いている本数、止まっている本数、担当者の有無を1枚にまとめる。費用はいただかない。
+          </li>
+          <li>
+            <span class="when">満了60日前</span
+            >1枚をもとに、共同運用の対象にする3本と、1年目に増やす3本を提示する。
+          </li>
+          <li>
+            <span class="when">満了30日前</span
+            >契約。36か月契約なら立ち上げ費なしで、満了の翌月から切れ目なく始める。
+          </li>
+        </ol>
+        <p>
+          満了してから声をかけると、やめた後の再開になり難しくなります。棚卸しを顧問や支援パックの11か月目の定例に組み込みます。
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="no">08</span>試し方と日程</h2>
+        <p class="lead">
+          まず3社で6か月試し、稼働時間を実測してから正式なメニューにします。
+        </p>
+        <ol class="steps">
+          <li>
+            <span class="when">2026年12月</span
+            >橋本さんと、責任の線引きと出せる時間を確認する。価格と契約期間を決める。
+          </li>
+          <li>
+            <span class="when">2027年1月</span
+            >満了が近い先から3社に打診する。試す先は立ち上げ費なし・月35万円・6か月。
+          </li>
+          <li>
+            <span class="when">2〜4月</span
+            >3本を動かす。1社ごとに当社の稼働時間を記録する。
+          </li>
+          <li>
+            <span class="when">5月</span
+            >実測をもとに価格と稼働の上限を直し、メニュー資料に加える。
+          </li>
+          <li><span class="when">6月末</span>有料5社。</li>
+          <li>
+            <span class="when">2027年末</span>有料10社（年換算 4,200万円）。
+          </li>
+          <li>
+            <span class="when">2028年末</span>有料20社（年換算 8,400万円）。
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span class="no">09</span>見る数字と、やめる基準</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>見る数字</th>
+              <th>目標</th>
+              <th>やめる・直す基準</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>有料の社数</th>
+              <td data-l="目標">2027年6月末に5社</td>
+              <td data-l="基準">
+                3社に届かなければ新規の受付を止め、点検整備プランに一本化する
+              </td>
+            </tr>
+            <tr>
+              <th>1社あたりの月の稼働</th>
+              <td data-l="目標">10時間以内</td>
+              <td data-l="基準">
+                15時間超が3か月続いたら、価格か本数の上限を改める
+              </td>
+            </tr>
+            <tr>
+              <th>12か月時点の更新の意向</th>
+              <td data-l="目標">80%以上</td>
+              <td data-l="基準">70%を下回ったら、中身を作り直す</td>
+            </tr>
+            <tr>
+              <th>動いている本数</th>
+              <td data-l="目標">1年目の終わりに6本</td>
+              <td data-l="基準">4本に届かない先は、原因を先方と確かめる</td>
+            </tr>
+            <tr>
+              <th>上位プランへの移行</th>
+              <td data-l="目標">2年目に半数</td>
+              <td data-l="基準">参考値として見る</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2><span class="no">10</span>リスクと手当て</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>リスク</th>
+              <th>手当て</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>橋本さんに仕事が集中する</th>
+              <td data-l="手当て">
+                4社を上限にし、5社目の契約と同時に運用担当を加える。点検の下準備は自動実行に任せる。
+              </td>
+            </tr>
+            <tr>
+              <th>受託開発の責任を負ってしまう</th>
+              <td data-l="手当て">
+                先方のアカウントで動かし、本番への反映は先方が承認する。契約書に保証しない項目を書く。
+              </td>
+            </tr>
+            <tr>
+              <th>先方の運用担当者がいなくなる</th>
+              <td data-l="手当て">
+                手順書と運用台帳を先方に残し、次の担当者への引き継ぎを手伝う。
+              </td>
+            </tr>
+            <tr>
+              <th>AIの仕組みそのものが続かない</th>
+              <td data-l="手当て">
+                Gartnerはエージェント案件の4割超が2027年末までに中止されると予測している。四半期の実測で効果の出ない仕組みは止め、入れ替える。
+              </td>
+            </tr>
+            <tr>
+              <th>支援パック スタンダードと食い合う</th>
+              <td data-l="手当て">
+                支援パックは「作る6か月」、共同運用は「動かし続ける」と分け、支援パックの満了後の行き先にする。
+              </td>
+            </tr>
+            <tr>
+              <th>月35万円が高いと言われる</th>
+              <td data-l="手当て">
+                1本あたり月12時間の削減で費用と同じ額、という見せ方をする。点検整備プラン（年120万円）を下の選択肢として残す。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2><span class="no">11</span>決めていただくこと</h2>
+        <p class="lead">4点です。それぞれ推奨を付けています。</p>
+
+        <div class="decide">
+          <div class="q">1　当社がどこまで手を動かすか</div>
+          <div class="ab">
+            <div class="rec">
+              <strong>A案</strong><span class="badge">推奨</span
+              ><br />修正案の作成まで。本番への反映は、定例の場で先方が承認して行う。受託の責任を負わない。
+            </div>
+            <div>
+              <strong>B案</strong
+              ><br />先方が発行した権限で、当社が反映まで行う。先方は楽になるが、止まったときの責任が当社に寄る。
+            </div>
+          </div>
+        </div>
+        <div class="decide">
+          <div class="q">2　価格</div>
+          <div class="ab">
+            <div class="rec">
+              <strong>A案</strong><span class="badge">推奨</span
+              ><br />スタンダード月35万円・プラス月55万円・立ち上げ150万円で始め、5月に実測で直す。
+            </div>
+            <div>
+              <strong>B案</strong
+              ><br />試す3社は月30万円で始め、価格は5月に決める。
+            </div>
+          </div>
+        </div>
+        <div class="decide">
+          <div class="q">3　契約期間</div>
+          <div class="ab">
+            <div class="rec">
+              <strong>A案</strong><span class="badge">推奨</span
+              ><br />36か月契約なら立ち上げ費なし。24か月より前の解約は150万円を精算。12か月契約も選べる。
+            </div>
+            <div>
+              <strong>B案</strong
+              ><br />12か月の更新だけにする。売りやすいが、2年目に続く仕掛けが弱くなる。
+            </div>
+          </div>
+        </div>
+        <div class="decide">
+          <div class="q">4　体制</div>
+          <div class="ab">
+            <div class="rec">
+              <strong>A案</strong><span class="badge">推奨</span
+              ><br />4社までは橋本さん。5社目が決まった時点で運用担当を1名加える。
+            </div>
+            <div>
+              <strong>B案</strong
+              ><br />先に運用担当を1名確保してから売り始める。品質は安定するが、売れる前に費用が出る。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="no">12</span>数字の確かさと出典</h2>
+        <ul>
+          <li>
+            価格、稼働時間、社数の目標、収支は、すべてこの設計書で置いた案と仮定です。実測はしていません。
+          </li>
+          <li>
+            市場の数字は検索結果の要約をもとにしており、原典は確認していません。社外の資料に使う前に確認が要ります。
+          </li>
+          <li>
+            顧問を満了した先の終了理由（満足と不満の比率）は実測していません。
+          </li>
+          <li>
+            今のメニューの料金と内容は、社内の控え（2026年12月10日時点）で確認しました。
+          </li>
+        </ul>
+        <p>
+          <a href="https://www.tsr-net.co.jp/data/detail/1201667_1527.html"
+            >東京商工リサーチ 生成AIに関する調査</a
+          >／
+          <a href="https://it.impress.co.jp/articles/-/28295"
+            >ITR AIエージェント基盤市場（IT Leaders）</a
+          >／
+          <a
+            href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027"
+            >Gartner 2025年6月25日</a
+          >／
+          <a
+            href="https://www.chusho.meti.go.jp/pamflet/hakusyo/2025/PDF/chusho/09Hakusyo_fuzokutoukei_web.pdf"
+            >中小企業白書2025 付属統計</a
+          >
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        株式会社コミクス　社内用の検討資料（2026年12月14日）
+      </div>
+    </footer>
+  </body>
+</html>
